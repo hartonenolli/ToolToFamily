@@ -22,7 +22,7 @@ const Calendar = () => {
     <div>
       <h2>Calendar</h2>
       <Weather city="Helsinki" />
-      <EventForm events={events} setEvents={setEvents} />
+      <EventForm setEvents={setEvents} />
       <BigCalendar
         localizer={localizer}
         events={events}

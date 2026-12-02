@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { addEvent } from '../requests'
 
-export const EventForm = ({ events, setEvents }) => {
+export const EventForm = ({ setEvents }) => {
   const [newEvent, setNewEvent] = useState({ title: '', start: '', end: '' })
 
   const handleInputChange = (e) => {
