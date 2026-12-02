@@ -6,24 +6,47 @@ on:
       - main
 
 jobs:
-  hello_world_job:
+  simple_deployment_pipeline:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm install
-
       - name: Install backend dependencies
         working-directory: backend
         run: npm install
+      - name: Run backend tests
+        working-directory: backend
+        run: npm test
+      - name: Run frontend tests
+        working-directory: frontend
+        run: npm test
+      - name: Run frontend lint
+        working-directory: frontend
+        run: npm run lint
 
-      - name: Say hello
-        run: |
-          echo "Hello World!"
+  end-to-end-tests:
+    needs: [simple_deployment_pipeline]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm install
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm install
+      - name: Start backend server
+        working-directory: backend
+        run: npm run start &
+      - name: Run frontend end-to-end tests
+        working-directory: frontend
+        run: npm run test:e2e

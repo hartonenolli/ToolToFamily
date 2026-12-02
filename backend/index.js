@@ -2,7 +2,6 @@ const express = require('express');
 const dotenv = require('dotenv');
 dotenv.config();
 const app = express();
-const port = process.env.PORT || 3001;
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
@@ -10,7 +9,11 @@ const path = require('path');
 const WEATHER_API_KEY = process.env.WEATHER_API_KEY;
 
 const personsFile = path.join(__dirname, 'persons.json');
-const eventsFile = path.join(__dirname, 'events.json');
+
+const eventsFile = process.env.EVENTS_FILE
+  ? path.resolve(process.env.EVENTS_FILE)
+  : path.join(__dirname, 'events.json');
+
 function generateId() {
   return Math.random().toString(36).substr(2, 9);
 }
@@ -31,7 +34,12 @@ app.post('/api/persons', (req, res) => {
   const newPerson = { id: generateId(), ...req.body };
   const persons = JSON.parse(fs.readFileSync(personsFile, 'utf-8'));
   persons.push(newPerson);
-  fs.writeFileSync(personsFile, JSON.stringify(persons, null, 2));
+
+  fs.writeFileSync(
+    personsFile,
+    JSON.stringify(persons, null, 2)
+  );
+
   res.status(201).json(newPerson);
 });
 
@@ -44,14 +52,21 @@ app.post('/api/events', (req, res) => {
   const newEvent = { id: generateId(), ...req.body };
   const events = JSON.parse(fs.readFileSync(eventsFile, 'utf-8'));
   events.push(newEvent);
-  fs.writeFileSync(eventsFile, JSON.stringify(events, null, 2));
+
+  fs.writeFileSync(
+    eventsFile,
+    JSON.stringify(events, null, 2)
+  );
+
   res.status(201).json(newEvent);
 });
 
 app.get('/api/weather', async (req, res) => {
   const { city } = req.query;
   if (!city) {
-    return res.status(400).json({ error: 'City parameter is required' });
+    return res.status(400).json({
+      error: 'City parameter is required'
+    });
   }
   try {
     const response = await fetch(
@@ -63,10 +78,10 @@ app.get('/api/weather', async (req, res) => {
     const data = await response.json();
     res.json(data);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({
+      error: error.message
+    });
   }
 });
 
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
-});
+module.exports = app;

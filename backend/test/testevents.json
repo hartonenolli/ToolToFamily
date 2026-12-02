@@ -1,0 +1,23 @@
+[
+	{
+		"id": "test-event-1",
+		"title": "Family dinner",
+		"description": "Dinner with the family",
+		"date": "2025-06-15",
+		"location": "Home"
+	},
+	{
+		"id": "test-event-2",
+		"title": "Park visit",
+		"description": "A family outing to the park",
+		"date": "2025-06-21",
+		"location": "City Park"
+	},
+	{
+		"id": "test-event-3",
+		"title": "Movie night",
+		"description": "Watch a movie together",
+		"date": "2025-06-28",
+		"location": "Home"
+	}
+]
