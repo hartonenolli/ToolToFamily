@@ -10,8 +10,7 @@ export default defineConfig({
     },
   test: {
     environment: 'jsdom',
-    include: ['src/tests/**/*.test.js'],
-    exclude: ['**/*.e2e.test.js'],
+    include: ['src/tests/*.test.js'],
   }
   },
 })
