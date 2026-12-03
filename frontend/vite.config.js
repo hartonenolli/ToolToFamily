@@ -7,10 +7,10 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': 'http://localhost:3001',
-    },
+    }
+  },
   test: {
     environment: 'jsdom',
-    include: ['src/tests/*.test.js'],
+    include: ['tests/*.test.js'],
   }
-  },
 })
